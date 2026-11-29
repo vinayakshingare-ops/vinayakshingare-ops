@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="48" viewBox="0 0 760 48" role="img" aria-label="Technical Skills Section Header">
+  <rect width="760" height="48" rx="8" fill="#0f172a"/>
+  <rect x="0" y="0" width="6" height="48" rx="3" fill="#10b981"/>
+  <text x="22" y="30" fill="#f8fafc" font-family="'Verdana', 'Segoe UI', sans-serif" font-size="18" font-weight="700" letter-spacing="1.6">
+    TECHNICAL SKILLS &amp; ENGINEERING STACK
+  </text>
+  <text x="455" y="29" fill="#94a3b8" font-family="'Consolas', monospace" font-size="13">
+    // Python · JS · MERN · SQL · AI
+  </text>
+</svg>
