@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="230" viewBox="0 0 900 230" role="img" aria-label="Vinayak Shingare - GitHub Profile Hero Banner">
+  <defs>
+    <linearGradient id="vsBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#071318"/>
+      <stop offset="55%" stop-color="#0d2235"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="vsAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="50%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+    <pattern id="vsGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#1e293b" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="900" height="230" rx="16" fill="url(#vsBg)"/>
+  <rect width="900" height="230" rx="16" fill="url(#vsGrid)" opacity="0.5"/>
+  <rect x="0" y="0" width="900" height="4" rx="2" fill="url(#vsAccent)"/>
+
+  <!-- VS Emblem -->
+  <g transform="translate(46, 54)">
+    <rect x="0" y="0" width="68" height="68" rx="16" fill="#091520" stroke="url(#vsAccent)" stroke-width="2.5"/>
+    <path d="M14 20 L26 48 L38 20" fill="none" stroke="#10b981" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M54 22 C44 20 40 28 47 33 C54 38 52 48 40 46" fill="none" stroke="#06b6d4" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Display Sans Font Title -->
+  <text x="136" y="84" fill="#f8fafc" font-family="'Trebuchet MS', 'Segoe UI', Arial, sans-serif" font-size="36" font-weight="800" letter-spacing="0.5">
+    Vinayak Shingare
+  </text>
+
+  <!-- Editorial Serif Font Subtitle -->
+  <text x="136" y="116" fill="#cbd5e1" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="18">
+    3rd Year BCA @ MIT ACSC, Alandi, Pune — AI, Automation &amp; Full-Stack Builder
+  </text>
+
+  <!-- Monospace Font Terminal Tagline -->
+  <g transform="translate(136, 142)">
+    <rect x="0" y="0" width="710" height="44" rx="8" fill="#071318" stroke="#334155" stroke-width="1"/>
+    <circle cx="18" cy="22" r="5" fill="#f87171"/>
+    <circle cx="34" cy="22" r="5" fill="#fbbf24"/>
+    <circle cx="50" cy="22" r="5" fill="#34d399"/>
+    <text x="72" y="27" fill="#10b981" font-family="'Consolas', 'Courier New', monospace" font-size="14" font-weight="600">
+      $ vinayak --build "Python | JS | MERN | SQL | AI-Automation | Vitalis &amp; SmartLCA"
+    </text>
+  </g>
+</svg>
