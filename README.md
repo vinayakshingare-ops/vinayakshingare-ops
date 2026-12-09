@@ -75,6 +75,7 @@ technical_focus:
 | Project | Domain & Capabilities | Tech Stack |
 | :--- | :--- | :--- |
 | **[Vitalis Health (`agentic_nayak`)](https://github.com/vinayakshingare-ops/agentic_nayak)** | AI Personalized Health & Diet Companion with TDEE/BMR analytics, 7-day meal planner, habit trackers, and live GitHub Pages app. | `Next.js` `TypeScript` `React` `Prisma` `Tailwind` |
+| **[Retinobolic (`retinobolic`)](https://github.com/vinayakshingare-ops/retinobolic)** | Visionary6 SIH AI/ML Module for 4-class Diabetic Retinopathy screening using EfficientNet/ResNet/MobileNet and Grad-CAM explainability. | `Python` `PyTorch` `Grad-CAM` `Medical AI` |
 | **[SmartLCA Mine (`smart-lca`)](https://github.com/vinayakshingare-ops/smart-lca)** | Environmental intelligence platform combining satellite NDVI monitoring, waste scanner AI, OpenStreetMap recycling hubs, and EcoCoins. | `Flutter` `Dart` `Node.js` `Express` `Gemini AI` |
 | **[ContractAI (`Contrct_Analyser`)](https://github.com/vinayakshingare-ops/Contrct_Analyser)** | AI-driven student contract risk & obligation analyzer highlighting lock-in clauses, penalties, and plain-English summaries. | `Python` `FastAPI` `React` `MongoDB` `AI` |
 
