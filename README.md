@@ -75,7 +75,7 @@ technical_focus:
 | Project | Domain & Capabilities | Tech Stack |
 | :--- | :--- | :--- |
 | **[Vitalis Health (`agentic_nayak`)](https://github.com/vinayakshingare-ops/agentic_nayak)** | AI Personalized Health & Diet Companion with TDEE/BMR analytics, 7-day meal planner, habit trackers, and live GitHub Pages app. | `Next.js` `TypeScript` `React` `Prisma` `Tailwind` |
-| **[Retinobolic (`retinobolic`)](https://github.com/vinayakshingare-ops/retinobolic)** | Visionary6 SIH AI/ML Module for 4-class Diabetic Retinopathy screening using EfficientNet/ResNet/MobileNet and Grad-CAM explainability. | `Python` `PyTorch` `Grad-CAM` `Medical AI` |
+| **[Retinobolic (`retinobolic`)](https://github.com/vinayakshingare-ops/retinobolic)** | Visionary6 SIH AI/ML Module for 4-class Diabetic Retinopathy screening using EfficientNet/ResNet/MobileNet and Grad-CAM explainability ([Live Demo](https://visinoryvisioncareai.vercel.app/)). | `Python` `PyTorch` `Grad-CAM` `Medical AI` |
 | **[SmartLCA Mine (`smart-lca`)](https://github.com/vinayakshingare-ops/smart-lca)** | Environmental intelligence platform combining satellite NDVI monitoring, waste scanner AI, OpenStreetMap recycling hubs, and EcoCoins. | `Flutter` `Dart` `Node.js` `Express` `Gemini AI` |
 | **[ContractAI (`Contrct_Analyser`)](https://github.com/vinayakshingare-ops/Contrct_Analyser)** | AI-driven student contract risk & obligation analyzer highlighting lock-in clauses, penalties, and plain-English summaries. | `Python` `FastAPI` `React` `MongoDB` `AI` |
 
@@ -112,5 +112,5 @@ flowchart LR
 - **Python & FastAPI:** [Python Docs](https://docs.python.org/3/) · [FastAPI Docs](https://fastapi.tiangolo.com/)
 - **Web & MERN Stack:** [MDN Web Docs](https://developer.mozilla.org/) · [React](https://react.dev/) · [Next.js](https://nextjs.org/docs) · [Node.js](https://nodejs.org/docs/) · [MongoDB](https://www.mongodb.com/docs/)
 - **Databases & SQL:** [PostgreSQL Docs](https://www.postgresql.org/docs/) · [Prisma Docs](https://www.prisma.io/docs)
-- **Live Demo:** [Vitalis Health App](https://vinayakshingare-ops.github.io/agentic_nayak/)
+- **Live Demos:** [Vitalis Health App](https://vinayakshingare-ops.github.io/agentic_nayak/) · [VisionCare AI (Retinobolic)](https://visinoryvisioncareai.vercel.app/)
 - **Institution & Connect:** [MIT ACSC, Alandi, Pune](https://mitacsc.ac.in/) · [LinkedIn](https://www.linkedin.com/in/vinayak-shingare-25b922339)
