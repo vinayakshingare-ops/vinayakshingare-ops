@@ -25,12 +25,11 @@
       * { animation: none !important; opacity: 1 !important; transform: none !important; stroke-dashoffset: 0 !important; }
     }
     
-    .dot-pulse { animation: dotPulse 12s infinite both; }
+    .dot-pulse { animation: dotPulse 10s infinite both; }
     @keyframes dotPulse {
-      0%, 4% { opacity: 1; }
-      7%, 10% { opacity: 0.2; }
-      14%, 95% { opacity: 1; }
-      100% { opacity: 1; }
+      0%, 3% { opacity: 0.15; transform: scale(0.6); }
+      10%, 86% { opacity: 1; transform: scale(1); }
+      93%, 100% { opacity: 0.15; transform: scale(0.6); }
     }
   
   </style>

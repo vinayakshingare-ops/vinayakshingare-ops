@@ -25,19 +25,18 @@
       * { animation: none !important; opacity: 1 !important; transform: none !important; stroke-dashoffset: 0 !important; }
     }
     
-    .bar-sq { animation: barFill 12s infinite both; }
+    .bar-sq { transform-box: fill-box; transform-origin: center; animation: barFill 10s infinite both; }
     @keyframes barFill {
-      0%, 4% { opacity: 1; }
-      7%, 10% { opacity: 0; }
-      14%, 95% { opacity: 1; }
-      100% { opacity: 1; }
+      0%, 2% { opacity: 0; transform: scale(0.3); }
+      8% { opacity: 1; transform: scale(1.15); }
+      11%, 86% { opacity: 1; transform: scale(1); }
+      93%, 100% { opacity: 0; transform: scale(0.3); }
     }
-    .done-txt { animation: doneTxt 12s infinite both; animation-delay: 1.8s; }
+    .done-txt { animation: doneTxt 10s infinite both; animation-delay: 2.0s; }
     @keyframes doneTxt {
-      0%, 4% { opacity: 1; }
-      7%, 14% { opacity: 0; }
-      20%, 95% { opacity: 1; }
-      100% { opacity: 1; }
+      0%, 4% { opacity: 0; transform: translateY(6px); }
+      12%, 86% { opacity: 1; transform: translateY(0); }
+      93%, 100% { opacity: 0; transform: translateY(4px); }
     }
   
   </style>

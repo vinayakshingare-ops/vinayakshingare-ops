@@ -250,6 +250,7 @@ async function renderHeader(theme, avatarGrid) {
   const avX = 44, avY = 30;
   const rand = seededRand(101);
 
+  let avatarBgSvg = '';
   let avatarSvg = '';
   for (let r = 0; r < 40; r++) {
     for (let c = 0; c < 40; c++) {
@@ -264,10 +265,13 @@ async function renderHeader(theme, avatarGrid) {
         const mapped = theme.name === 'light' ? darkness : Math.max(0.15, 1 - darkness * 0.85);
         idx = Math.min(6, Math.max(1, Math.round(mapped * 6)));
       }
-      const delay = ((r + c) * 0.025).toFixed(2);
+      const delay = ((r + c) * 0.03).toFixed(2);
       const x = avX + c * (cell + gap);
       const y = avY + r * (cell + gap);
-      avatarSvg += `<rect class="sq-pop" style="animation-delay:${delay}s" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="2" fill="${theme.shades7[idx]}"/>`;
+      avatarBgSvg += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="2" fill="${theme.shades7[0]}"/>`;
+      if (idx > 0) {
+        avatarSvg += `<rect class="sq-pop" style="animation-delay:${delay}s" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="2" fill="${theme.shades7[idx]}"/>`;
+      }
     }
   }
 
@@ -296,42 +300,40 @@ async function renderHeader(theme, avatarGrid) {
   }
 
   const infoY = 258;
-  const textUsed = `${config.shortName} ${config.role} ${config.location} @${config.username}`;
+  const textUsed = `${config.shortName} ${config.role} ${config.location} @${config.username} $ git status Everything is made of contribution squares`;
   const fontCss = await fontFaceCss(textUsed);
   const extraCss = `
-    .sq-pop { transform-box: fill-box; transform-origin: center; animation: sqPop 12s infinite both; }
+    .sq-pop { transform-box: fill-box; transform-origin: center; animation: sqPop 10s infinite both; }
     @keyframes sqPop {
-      0%, 4% { opacity: 1; transform: scale(1); }
-      7%, 9% { opacity: 0; transform: scale(0.3); }
-      14%, 95% { opacity: 1; transform: scale(1); }
-      100% { opacity: 1; transform: scale(1); }
+      0%, 2% { opacity: 0; transform: scale(0.2); }
+      8%, 86% { opacity: 1; transform: scale(1); }
+      93%, 100% { opacity: 0; transform: scale(0.2); }
     }
-    .name-lit { transform-box: fill-box; transform-origin: center; animation: nameLit 12s infinite both; }
+    .name-lit { transform-box: fill-box; transform-origin: center; animation: nameLit 10s infinite both; }
     @keyframes nameLit {
-      0%, 4% { opacity: 1; transform: scale(1); }
-      7%, 12% { opacity: 0; transform: scale(0.5); }
-      18%, 95% { opacity: 1; transform: scale(1); }
-      100% { opacity: 1; transform: scale(1); }
+      0%, 6% { opacity: 0; transform: scale(0.3); }
+      11% { opacity: 1; transform: scale(1.18); }
+      14%, 86% { opacity: 1; transform: scale(1); }
+      93%, 100% { opacity: 0; transform: scale(0.3); }
     }
-    .name-sweep { animation: sweep 12s infinite; }
+    .name-sweep { animation: sweep 10s infinite; }
     @keyframes sweep {
-      0%, 16% { opacity: 0; }
-      20% { opacity: 0.55; }
-      25%, 100% { opacity: 0; }
+      0%, 24% { opacity: 0; }
+      28% { opacity: 0.75; }
+      35%, 100% { opacity: 0; }
     }
-    .fade-in { animation: fadeIn 12s infinite both; }
+    .fade-in { animation: fadeIn 10s infinite both; }
     @keyframes fadeIn {
-      0%, 4% { opacity: 1; }
-      7%, 12% { opacity: 0; }
-      18%, 95% { opacity: 1; }
-      100% { opacity: 1; }
+      0%, 8% { opacity: 0; transform: translateY(8px); }
+      16%, 86% { opacity: 1; transform: translateY(0); }
+      93%, 100% { opacity: 0; transform: translateY(4px); }
     }
   `;
 
   const body = `
-    <g>${avatarSvg}</g>
+    <g>${avatarBgSvg}${avatarSvg}</g>
     <g>${nameSvg}</g>
-    <g class="fade-in" style="animation-delay:0.5s">
+    <g class="fade-in" style="animation-delay:0.8s">
       <text x="444" y="${infoY}" fill="${theme.text}" font-size="20" font-weight="700">${esc(config.role)}</text>
       <text x="444" y="${infoY + 34}" fill="${theme.sub}" font-size="15">@${esc(config.username)}  ·  ${esc(config.location)}</text>
       <rect x="444" y="${infoY + 58}" width="792" height="1" fill="${theme.border}"/>
@@ -374,21 +376,19 @@ async function renderAbout(theme) {
   const extraCss = `
     .branch-line {
       stroke-dasharray: ${lineLen};
-      stroke-dashoffset: 0;
-      animation: drawLine 12s infinite ease-out;
+      stroke-dashoffset: ${lineLen};
+      animation: drawLine 10s infinite ease-out;
     }
     @keyframes drawLine {
-      0%, 4% { stroke-dashoffset: 0; }
-      7%, 10% { stroke-dashoffset: ${lineLen}; }
-      22%, 95% { stroke-dashoffset: 0; }
-      100% { stroke-dashoffset: 0; }
+      0%, 4% { stroke-dashoffset: ${lineLen}; }
+      26%, 86% { stroke-dashoffset: 0; }
+      93%, 100% { stroke-dashoffset: ${lineLen}; }
     }
-    .commit-row { animation: rowIn 12s infinite both; }
+    .commit-row { animation: rowIn 10s infinite both; }
     @keyframes rowIn {
-      0%, 4% { opacity: 1; transform: translateY(0); }
-      7%, 10% { opacity: 0; transform: translateY(-6px); }
-      15%, 95% { opacity: 1; transform: translateY(0); }
-      100% { opacity: 1; transform: translateY(0); }
+      0%, 3% { opacity: 0; transform: translateX(-12px); }
+      10%, 86% { opacity: 1; transform: translateX(0); }
+      93%, 100% { opacity: 0; transform: translateX(-8px); }
     }
   `;
 
@@ -429,12 +429,12 @@ async function renderStack(theme) {
 
   const fontCss = await fontFaceCss(textUsed);
   const extraCss = `
-    .tile-flip { animation: tileFlip 12s infinite both; }
+    .tile-flip { animation: tileFlip 10s infinite both; }
     @keyframes tileFlip {
-      0%, 4% { opacity: 1; transform: scaleY(1); }
-      7%, 10% { opacity: 0; transform: scaleY(0.1); }
-      15%, 95% { opacity: 1; transform: scaleY(1); }
-      100% { opacity: 1; transform: scaleY(1); }
+      0%, 2% { opacity: 0; transform: scaleX(0.05) scaleY(0.85); }
+      8% { opacity: 1; transform: scaleX(1.06) scaleY(1); }
+      11%, 86% { opacity: 1; transform: scaleX(1) scaleY(1); }
+      93%, 100% { opacity: 0; transform: scaleX(0.05) scaleY(0.85); }
     }
   `;
   const body = `
@@ -484,12 +484,12 @@ async function renderStats(theme) {
 
   const fontCss = await fontFaceCss(textUsed);
   const extraCss = `
-    .drop-block { animation: dropIn 12s infinite both; }
+    .drop-block { animation: dropIn 10s infinite both; }
     @keyframes dropIn {
-      0%, 4% { opacity: 1; transform: translateY(0); }
-      7%, 10% { opacity: 0; transform: translateY(-18px); }
-      15%, 95% { opacity: 1; transform: translateY(0); }
-      100% { opacity: 1; transform: translateY(0); }
+      0%, 2% { opacity: 0; transform: translateY(-38px); }
+      9% { opacity: 1; transform: translateY(2px); }
+      12%, 86% { opacity: 1; transform: translateY(0); }
+      93%, 100% { opacity: 0; transform: translateY(-20px); }
     }
   `;
   const body = `
@@ -526,8 +526,9 @@ async function renderLanguages(theme) {
     const c = i % 10;
     const x = gx + c * (cell + gap);
     const y = gy + r * (cell + gap);
-    const delay = (i * 0.018).toFixed(2);
+    const delay = (i * 0.022).toFixed(2);
     const fill = squares[i]?.color || theme.sq[0];
+    gridSvg += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" fill="${theme.sq[0]}"/>`;
     gridSvg += `<rect class="sq-fill" style="animation-delay:${delay}s" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" fill="${fill}"/>`;
   }
 
@@ -546,12 +547,12 @@ async function renderLanguages(theme) {
 
   const fontCss = await fontFaceCss(textUsed);
   const extraCss = `
-    .sq-fill { transform-box: fill-box; transform-origin: center; animation: sqFill 12s infinite both; }
+    .sq-fill { transform-box: fill-box; transform-origin: center; animation: sqFill 10s infinite both; }
     @keyframes sqFill {
-      0%, 4% { opacity: 1; transform: scale(1); }
-      7%, 10% { opacity: 0; transform: scale(0.3); }
-      14%, 95% { opacity: 1; transform: scale(1); }
-      100% { opacity: 1; transform: scale(1); }
+      0%, 2% { opacity: 0; transform: scale(0.2); }
+      8% { opacity: 1; transform: scale(1.12); }
+      11%, 86% { opacity: 1; transform: scale(1); }
+      93%, 100% { opacity: 0; transform: scale(0.2); }
     }
   `;
   const body = `
@@ -603,12 +604,12 @@ async function renderStreak(theme) {
   const textUsed = `STREAK Sample data Total Contributions Current Longest ${total} ${cur} ${lon} days ${curDates} ${lonDates}`;
   const fontCss = await fontFaceCss(textUsed);
   const extraCss = `
-    .streak-lit { transform-box: fill-box; transform-origin: center; animation: streakLit 12s infinite both; }
+    .streak-lit { transform-box: fill-box; transform-origin: center; animation: streakLit 10s infinite both; }
     @keyframes streakLit {
-      0%, 4% { opacity: 1; transform: scale(1); }
-      7%, 11% { opacity: 0; transform: scale(0.4); }
-      18%, 95% { opacity: 1; transform: scale(1); }
-      100% { opacity: 1; transform: scale(1); }
+      0%, 4% { opacity: 0; transform: scale(0.3); }
+      10% { opacity: 1; transform: scale(1.25); }
+      14%, 86% { opacity: 1; transform: scale(1); }
+      93%, 100% { opacity: 0; transform: scale(0.3); }
     }
   `;
 
@@ -642,12 +643,11 @@ async function renderProjectsHeading(theme) {
   const textUsed = 'FEATURED PROJECTS  ·  4 REPOSITORIES';
   const fontCss = await fontFaceCss(textUsed);
   const extraCss = `
-    .dot-pulse { animation: dotPulse 12s infinite both; }
+    .dot-pulse { animation: dotPulse 10s infinite both; }
     @keyframes dotPulse {
-      0%, 4% { opacity: 1; }
-      7%, 10% { opacity: 0.2; }
-      14%, 95% { opacity: 1; }
-      100% { opacity: 1; }
+      0%, 3% { opacity: 0.15; transform: scale(0.6); }
+      10%, 86% { opacity: 1; transform: scale(1); }
+      93%, 100% { opacity: 0.15; transform: scale(0.6); }
     }
   `;
   let dots = '';
@@ -679,12 +679,11 @@ async function renderProjectCard(theme, proj, idx) {
   });
 
   const extraCss = `
-    .proj-in { animation: projIn 12s infinite both; animation-delay: ${(idx * 0.15).toFixed(2)}s; }
+    .proj-in { animation: projIn 10s infinite both; animation-delay: ${(idx * 0.22).toFixed(2)}s; }
     @keyframes projIn {
-      0%, 4% { opacity: 1; transform: translateY(0); }
-      7%, 10% { opacity: 0; transform: translateY(6px); }
-      15%, 95% { opacity: 1; transform: translateY(0); }
-      100% { opacity: 1; transform: translateY(0); }
+      0%, 3% { opacity: 0; transform: translateY(14px); }
+      12%, 86% { opacity: 1; transform: translateY(0); }
+      93%, 100% { opacity: 0; transform: translateY(10px); }
     }
   `;
   const body = `
@@ -707,12 +706,11 @@ async function renderLinkCard(theme, link, idx) {
   const textUsed = `${link.label} ${link.handle}`;
   const fontCss = await fontFaceCss(textUsed);
   const extraCss = `
-    .link-in { animation: linkIn 12s infinite both; animation-delay: ${(idx * 0.12).toFixed(2)}s; }
+    .link-in { animation: linkIn 10s infinite both; animation-delay: ${(idx * 0.18).toFixed(2)}s; }
     @keyframes linkIn {
-      0%, 4% { opacity: 1; transform: scale(1); }
-      7%, 10% { opacity: 0; transform: scale(0.95); }
-      15%, 95% { opacity: 1; transform: scale(1); }
-      100% { opacity: 1; transform: scale(1); }
+      0%, 3% { opacity: 0; transform: scale(0.88); }
+      11%, 86% { opacity: 1; transform: scale(1); }
+      93%, 100% { opacity: 0; transform: scale(0.88); }
     }
   `;
   const body = `
@@ -743,19 +741,18 @@ async function renderFooter(theme) {
   const textUsed = '$ git push origin main  Everything up-to-date';
   const fontCss = await fontFaceCss(textUsed);
   const extraCss = `
-    .bar-sq { animation: barFill 12s infinite both; }
+    .bar-sq { transform-box: fill-box; transform-origin: center; animation: barFill 10s infinite both; }
     @keyframes barFill {
-      0%, 4% { opacity: 1; }
-      7%, 10% { opacity: 0; }
-      14%, 95% { opacity: 1; }
-      100% { opacity: 1; }
+      0%, 2% { opacity: 0; transform: scale(0.3); }
+      8% { opacity: 1; transform: scale(1.15); }
+      11%, 86% { opacity: 1; transform: scale(1); }
+      93%, 100% { opacity: 0; transform: scale(0.3); }
     }
-    .done-txt { animation: doneTxt 12s infinite both; animation-delay: 1.8s; }
+    .done-txt { animation: doneTxt 10s infinite both; animation-delay: 2.0s; }
     @keyframes doneTxt {
-      0%, 4% { opacity: 1; }
-      7%, 14% { opacity: 0; }
-      20%, 95% { opacity: 1; }
-      100% { opacity: 1; }
+      0%, 4% { opacity: 0; transform: translateY(6px); }
+      12%, 86% { opacity: 1; transform: translateY(0); }
+      93%, 100% { opacity: 0; transform: translateY(4px); }
     }
   `;
   const body = `

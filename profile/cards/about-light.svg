@@ -27,21 +27,19 @@
     
     .branch-line {
       stroke-dasharray: 150;
-      stroke-dashoffset: 0;
-      animation: drawLine 12s infinite ease-out;
+      stroke-dashoffset: 150;
+      animation: drawLine 10s infinite ease-out;
     }
     @keyframes drawLine {
-      0%, 4% { stroke-dashoffset: 0; }
-      7%, 10% { stroke-dashoffset: 150; }
-      22%, 95% { stroke-dashoffset: 0; }
-      100% { stroke-dashoffset: 0; }
+      0%, 4% { stroke-dashoffset: 150; }
+      26%, 86% { stroke-dashoffset: 0; }
+      93%, 100% { stroke-dashoffset: 150; }
     }
-    .commit-row { animation: rowIn 12s infinite both; }
+    .commit-row { animation: rowIn 10s infinite both; }
     @keyframes rowIn {
-      0%, 4% { opacity: 1; transform: translateY(0); }
-      7%, 10% { opacity: 0; transform: translateY(-6px); }
-      15%, 95% { opacity: 1; transform: translateY(0); }
-      100% { opacity: 1; transform: translateY(0); }
+      0%, 3% { opacity: 0; transform: translateX(-12px); }
+      10%, 86% { opacity: 1; transform: translateX(0); }
+      93%, 100% { opacity: 0; transform: translateX(-8px); }
     }
   
   </style>

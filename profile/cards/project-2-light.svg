@@ -25,12 +25,11 @@
       * { animation: none !important; opacity: 1 !important; transform: none !important; stroke-dashoffset: 0 !important; }
     }
     
-    .proj-in { animation: projIn 12s infinite both; animation-delay: 0.30s; }
+    .proj-in { animation: projIn 10s infinite both; animation-delay: 0.44s; }
     @keyframes projIn {
-      0%, 4% { opacity: 1; transform: translateY(0); }
-      7%, 10% { opacity: 0; transform: translateY(6px); }
-      15%, 95% { opacity: 1; transform: translateY(0); }
-      100% { opacity: 1; transform: translateY(0); }
+      0%, 3% { opacity: 0; transform: translateY(14px); }
+      12%, 86% { opacity: 1; transform: translateY(0); }
+      93%, 100% { opacity: 0; transform: translateY(10px); }
     }
   
   </style>

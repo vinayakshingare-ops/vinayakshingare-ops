@@ -25,12 +25,11 @@
       * { animation: none !important; opacity: 1 !important; transform: none !important; stroke-dashoffset: 0 !important; }
     }
     
-    .link-in { animation: linkIn 12s infinite both; animation-delay: 0.24s; }
+    .link-in { animation: linkIn 10s infinite both; animation-delay: 0.36s; }
     @keyframes linkIn {
-      0%, 4% { opacity: 1; transform: scale(1); }
-      7%, 10% { opacity: 0; transform: scale(0.95); }
-      15%, 95% { opacity: 1; transform: scale(1); }
-      100% { opacity: 1; transform: scale(1); }
+      0%, 3% { opacity: 0; transform: scale(0.88); }
+      11%, 86% { opacity: 1; transform: scale(1); }
+      93%, 100% { opacity: 0; transform: scale(0.88); }
     }
   
   </style>

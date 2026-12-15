@@ -25,12 +25,12 @@
       * { animation: none !important; opacity: 1 !important; transform: none !important; stroke-dashoffset: 0 !important; }
     }
     
-    .tile-flip { animation: tileFlip 12s infinite both; }
+    .tile-flip { animation: tileFlip 10s infinite both; }
     @keyframes tileFlip {
-      0%, 4% { opacity: 1; transform: scaleY(1); }
-      7%, 10% { opacity: 0; transform: scaleY(0.1); }
-      15%, 95% { opacity: 1; transform: scaleY(1); }
-      100% { opacity: 1; transform: scaleY(1); }
+      0%, 2% { opacity: 0; transform: scaleX(0.05) scaleY(0.85); }
+      8% { opacity: 1; transform: scaleX(1.06) scaleY(1); }
+      11%, 86% { opacity: 1; transform: scaleX(1) scaleY(1); }
+      93%, 100% { opacity: 0; transform: scaleX(0.05) scaleY(0.85); }
     }
   
   </style>
