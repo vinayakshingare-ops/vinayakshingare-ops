@@ -22,11 +22,11 @@
     .badge-bg { fill: #F4E8DF; stroke: #EAD3CC; stroke-width: 1; }
     .badge-txt { fill: #7A5E5A; font-weight: 700; font-size: 10px; }
     
-    .dot-pulse { animation: dotPulse 10s infinite both; }
+    .dot-pulse { animation: dotPulse 14s infinite both; }
     @keyframes dotPulse {
       0%, 3% { opacity: 0.15; transform: scale(0.6); }
-      10%, 86% { opacity: 1; transform: scale(1); }
-      93%, 100% { opacity: 0.15; transform: scale(0.6); }
+      12%, 84% { opacity: 1; transform: scale(1); }
+      92%, 100% { opacity: 0.15; transform: scale(0.6); }
     }
   
   </style>

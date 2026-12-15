@@ -25,18 +25,18 @@
     .branch-line {
       stroke-dasharray: 150;
       stroke-dashoffset: 150;
-      animation: drawLine 10s infinite ease-out;
+      animation: drawLine 14s infinite ease-out;
     }
     @keyframes drawLine {
-      0%, 4% { stroke-dashoffset: 150; }
-      26%, 86% { stroke-dashoffset: 0; }
-      93%, 100% { stroke-dashoffset: 150; }
+      0%, 3% { stroke-dashoffset: 150; }
+      34%, 84% { stroke-dashoffset: 0; }
+      92%, 100% { stroke-dashoffset: 150; }
     }
-    .commit-row { animation: rowIn 10s infinite both; }
+    .commit-row { animation: rowIn 14s infinite both; }
     @keyframes rowIn {
-      0%, 3% { opacity: 0; transform: translateX(-12px); }
-      10%, 86% { opacity: 1; transform: translateX(0); }
-      93%, 100% { opacity: 0; transform: translateX(-8px); }
+      0%, 3% { opacity: 0; transform: translateX(-14px); }
+      12%, 84% { opacity: 1; transform: translateX(0); }
+      92%, 100% { opacity: 0; transform: translateX(-8px); }
     }
   
   </style>
@@ -45,7 +45,7 @@
     <text class="title" x="36" y="42">ABOUT  ·  git log --graph --oneline</text>
     <line class="branch-line" x1="56" y1="86" x2="56" y2="236" stroke="#F08A80" stroke-width="2.5"/>
     
-      <g class="commit-row" style="animation-delay:0.20s">
+      <g class="commit-row" style="animation-delay:0.40s">
         <rect x="50" y="80" width="12" height="12" rx="3" fill="#E1141A"/>
         <text x="88" y="90" fill="#E1141A" font-size="14" font-weight="700">5aeb9c6</text>
         <text x="160" y="90" fill="#9A0B10" font-size="13" font-weight="700">(HEAD -&gt; main)</text>
@@ -53,7 +53,7 @@
         <text x="1236" y="90" fill="#7A5E5A" font-size="13" text-anchor="end">Today</text>
       </g>
     
-      <g class="commit-row" style="animation-delay:0.48s">
+      <g class="commit-row" style="animation-delay:1.25s">
         <rect x="50" y="130" width="12" height="12" rx="3" fill="#F08A80"/>
         <text x="88" y="140" fill="#E1141A" font-size="14" font-weight="700">3085d30</text>
         
@@ -61,7 +61,7 @@
         <text x="1236" y="140" fill="#7A5E5A" font-size="13" text-anchor="end">This week</text>
       </g>
     
-      <g class="commit-row" style="animation-delay:0.76s">
+      <g class="commit-row" style="animation-delay:2.10s">
         <rect x="50" y="180" width="12" height="12" rx="3" fill="#F08A80"/>
         <text x="88" y="190" fill="#E1141A" font-size="14" font-weight="700">837f3f4</text>
         
@@ -69,7 +69,7 @@
         <text x="1236" y="190" fill="#7A5E5A" font-size="13" text-anchor="end">Last month</text>
       </g>
     
-      <g class="commit-row" style="animation-delay:1.04s">
+      <g class="commit-row" style="animation-delay:2.95s">
         <rect x="50" y="230" width="12" height="12" rx="3" fill="#F08A80"/>
         <text x="88" y="240" fill="#E1141A" font-size="14" font-weight="700">75b9d08</text>
         

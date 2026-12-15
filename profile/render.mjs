@@ -262,7 +262,7 @@ async function renderHeader(theme, avatarGrid) {
         const mapped = theme.name === 'light' ? darkness : Math.max(0.15, 1 - darkness * 0.85);
         idx = Math.min(6, Math.max(1, Math.round(mapped * 6)));
       }
-      const delay = ((r + c) * 0.03).toFixed(2);
+      const delay = ((r + c) * 0.045).toFixed(2);
       const x = avX + c * (cell + gap);
       const y = avY + r * (cell + gap);
       avatarBgSvg += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="2" fill="${theme.shades7[0]}"/>`;
@@ -285,8 +285,8 @@ async function renderHeader(theme, avatarGrid) {
       const bgLevel = rand() < 0.45 ? 0 : Math.floor(rand() * 2) + 1;
       const isLit = nameGrid[r][c];
       if (isLit) {
-        const delay = (0.3 + c * 0.045).toFixed(2);
-        const sweepDelay = (1.6 + c * 0.03).toFixed(2);
+        const delay = (0.5 + c * 0.07).toFixed(2);
+        const sweepDelay = (3.4 + c * 0.045).toFixed(2);
         nameSvg += `<rect x="${x}" y="${y}" width="${nCell}" height="${nCell}" rx="3" fill="${theme.sq[bgLevel]}"/>`;
         nameSvg += `<rect class="name-lit" style="animation-delay:${delay}s" x="${x}" y="${y}" width="${nCell}" height="${nCell}" rx="3" fill="${theme.sq[3]}"/>`;
         nameSvg += `<rect class="name-sweep" style="animation-delay:${sweepDelay}s" x="${x}" y="${y}" width="${nCell}" height="${nCell}" rx="3" fill="${theme.sweep}" opacity="0"/>`;
@@ -300,30 +300,30 @@ async function renderHeader(theme, avatarGrid) {
   const textUsed = `${config.shortName} ${config.role} ${config.location} @${config.username} $ git status Everything is made of contribution squares`;
   const fontCss = await fontFaceCss(textUsed);
   const extraCss = `
-    .sq-pop { transform-box: fill-box; transform-origin: center; animation: sqPop 10s infinite both; }
+    .sq-pop { transform-box: fill-box; transform-origin: center; animation: sqPop 14s infinite both; }
     @keyframes sqPop {
       0%, 2% { opacity: 0; transform: scale(0.2); }
-      8%, 86% { opacity: 1; transform: scale(1); }
-      93%, 100% { opacity: 0; transform: scale(0.2); }
+      10%, 84% { opacity: 1; transform: scale(1); }
+      92%, 100% { opacity: 0; transform: scale(0.2); }
     }
-    .name-lit { transform-box: fill-box; transform-origin: center; animation: nameLit 10s infinite both; }
+    .name-lit { transform-box: fill-box; transform-origin: center; animation: nameLit 14s infinite both; }
     @keyframes nameLit {
-      0%, 6% { opacity: 0; transform: scale(0.3); }
-      11% { opacity: 1; transform: scale(1.18); }
-      14%, 86% { opacity: 1; transform: scale(1); }
-      93%, 100% { opacity: 0; transform: scale(0.3); }
+      0%, 5% { opacity: 0; transform: scale(0.3); }
+      11% { opacity: 1; transform: scale(1.2); }
+      15%, 84% { opacity: 1; transform: scale(1); }
+      92%, 100% { opacity: 0; transform: scale(0.3); }
     }
-    .name-sweep { animation: sweep 10s infinite; }
+    .name-sweep { animation: sweep 14s infinite; }
     @keyframes sweep {
-      0%, 24% { opacity: 0; }
-      28% { opacity: 0.75; }
-      35%, 100% { opacity: 0; }
+      0%, 28% { opacity: 0; }
+      34% { opacity: 0.8; }
+      44%, 100% { opacity: 0; }
     }
-    .fade-in { animation: fadeIn 10s infinite both; }
+    .fade-in { animation: fadeIn 14s infinite both; }
     @keyframes fadeIn {
-      0%, 8% { opacity: 0; transform: translateY(8px); }
-      16%, 86% { opacity: 1; transform: translateY(0); }
-      93%, 100% { opacity: 0; transform: translateY(4px); }
+      0%, 8% { opacity: 0; transform: translateY(10px); }
+      18%, 84% { opacity: 1; transform: translateY(0); }
+      92%, 100% { opacity: 0; transform: translateY(4px); }
     }
   `;
 
@@ -355,7 +355,7 @@ async function renderAbout(theme) {
     const y = startY + i * rowH;
     const hash = shortHash(c.message + c.date);
     const headTag = i === 0 ? ' (HEAD -> main)' : '';
-    const delay = (0.2 + i * 0.28).toFixed(2);
+    const delay = (0.4 + i * 0.85).toFixed(2);
     textUsed += `${hash} ${c.message} ${c.date}${headTag}`;
 
     rowsSvg += `
@@ -374,18 +374,18 @@ async function renderAbout(theme) {
     .branch-line {
       stroke-dasharray: ${lineLen};
       stroke-dashoffset: ${lineLen};
-      animation: drawLine 10s infinite ease-out;
+      animation: drawLine 14s infinite ease-out;
     }
     @keyframes drawLine {
-      0%, 4% { stroke-dashoffset: ${lineLen}; }
-      26%, 86% { stroke-dashoffset: 0; }
-      93%, 100% { stroke-dashoffset: ${lineLen}; }
+      0%, 3% { stroke-dashoffset: ${lineLen}; }
+      34%, 84% { stroke-dashoffset: 0; }
+      92%, 100% { stroke-dashoffset: ${lineLen}; }
     }
-    .commit-row { animation: rowIn 10s infinite both; }
+    .commit-row { animation: rowIn 14s infinite both; }
     @keyframes rowIn {
-      0%, 3% { opacity: 0; transform: translateX(-12px); }
-      10%, 86% { opacity: 1; transform: translateX(0); }
-      93%, 100% { opacity: 0; transform: translateX(-8px); }
+      0%, 3% { opacity: 0; transform: translateX(-14px); }
+      12%, 84% { opacity: 1; transform: translateX(0); }
+      92%, 100% { opacity: 0; transform: translateX(-8px); }
     }
   `;
 
@@ -412,7 +412,7 @@ async function renderStack(theme) {
     const c = i % cols;
     const x = startX + c * (tileW + gap);
     const y = startY + r * (tileH + gap);
-    const delay = (0.1 + i * 0.08).toFixed(2);
+    const delay = (0.2 + i * 0.18).toFixed(2);
     textUsed += tool + ' ';
     tilesSvg += `
       <g class="tile-flip" style="transform-origin:${x + tileW / 2}px ${y + tileH / 2}px; animation-delay:${delay}s">
@@ -426,12 +426,12 @@ async function renderStack(theme) {
 
   const fontCss = await fontFaceCss(textUsed);
   const extraCss = `
-    .tile-flip { animation: tileFlip 10s infinite both; }
+    .tile-flip { animation: tileFlip 14s infinite both; }
     @keyframes tileFlip {
       0%, 2% { opacity: 0; transform: scaleX(0.05) scaleY(0.85); }
-      8% { opacity: 1; transform: scaleX(1.06) scaleY(1); }
-      11%, 86% { opacity: 1; transform: scaleX(1) scaleY(1); }
-      93%, 100% { opacity: 0; transform: scaleX(0.05) scaleY(0.85); }
+      10% { opacity: 1; transform: scaleX(1.06) scaleY(1); }
+      14%, 84% { opacity: 1; transform: scaleX(1) scaleY(1); }
+      92%, 100% { opacity: 0; transform: scaleX(0.05) scaleY(0.85); }
     }
   `;
   const body = `
@@ -468,11 +468,11 @@ async function renderStats(theme) {
     for (let b = 0; b < blocks; b++) {
       const y = baseY - (b + 1) * (blockH + blockGap);
       const shadeIdx = Math.min(4, 1 + Math.floor((b / maxBlocks) * 4));
-      const delay = (idx * 0.14 + b * 0.06).toFixed(2);
+      const delay = (idx * 0.25 + b * 0.1).toFixed(2);
       towersSvg += `<rect class="drop-block" style="animation-delay:${delay}s" x="${cx - blockW / 2}" y="${y}" width="${blockW}" height="${blockH}" rx="3" fill="${theme.sq[shadeIdx]}"/>`;
     }
     const topY = baseY - blocks * (blockH + blockGap) - 10;
-    const numDelay = (idx * 0.14 + blocks * 0.06 + 0.1).toFixed(2);
+    const numDelay = (idx * 0.25 + blocks * 0.1 + 0.15).toFixed(2);
     towersSvg += `
       <text class="drop-block" style="animation-delay:${numDelay}s" x="${cx}" y="${topY}" fill="${theme.text}" font-size="14" font-weight="700" text-anchor="middle">${it.value}</text>
       <text x="${cx}" y="${baseY + 24}" fill="${theme.sub}" font-size="12" text-anchor="middle">${it.label}</text>
@@ -481,12 +481,12 @@ async function renderStats(theme) {
 
   const fontCss = await fontFaceCss(textUsed);
   const extraCss = `
-    .drop-block { animation: dropIn 10s infinite both; }
+    .drop-block { animation: dropIn 14s infinite both; }
     @keyframes dropIn {
-      0%, 2% { opacity: 0; transform: translateY(-38px); }
-      9% { opacity: 1; transform: translateY(2px); }
-      12%, 86% { opacity: 1; transform: translateY(0); }
-      93%, 100% { opacity: 0; transform: translateY(-20px); }
+      0%, 2% { opacity: 0; transform: translateY(-42px); }
+      10% { opacity: 1; transform: translateY(2px); }
+      14%, 84% { opacity: 1; transform: translateY(0); }
+      92%, 100% { opacity: 0; transform: translateY(-22px); }
     }
   `;
   const body = `
@@ -523,7 +523,7 @@ async function renderLanguages(theme) {
     const c = i % 10;
     const x = gx + c * (cell + gap);
     const y = gy + r * (cell + gap);
-    const delay = (i * 0.022).toFixed(2);
+    const delay = (i * 0.035).toFixed(2);
     const fill = squares[i]?.color || theme.sq[0];
     gridSvg += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" fill="${theme.sq[0]}"/>`;
     gridSvg += `<rect class="sq-fill" style="animation-delay:${delay}s" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" fill="${fill}"/>`;
@@ -544,12 +544,12 @@ async function renderLanguages(theme) {
 
   const fontCss = await fontFaceCss(textUsed);
   const extraCss = `
-    .sq-fill { transform-box: fill-box; transform-origin: center; animation: sqFill 10s infinite both; }
+    .sq-fill { transform-box: fill-box; transform-origin: center; animation: sqFill 14s infinite both; }
     @keyframes sqFill {
       0%, 2% { opacity: 0; transform: scale(0.2); }
-      8% { opacity: 1; transform: scale(1.12); }
-      11%, 86% { opacity: 1; transform: scale(1); }
-      93%, 100% { opacity: 0; transform: scale(0.2); }
+      9% { opacity: 1; transform: scale(1.14); }
+      13%, 84% { opacity: 1; transform: scale(1); }
+      92%, 100% { opacity: 0; transform: scale(0.2); }
     }
   `;
   const body = `
@@ -581,7 +581,7 @@ async function renderStreak(theme) {
       const lvl = cnt === 0 ? 0 : cnt <= 2 ? 1 : cnt <= 4 ? 2 : cnt <= 7 ? 3 : 4;
       const inLongest = lsStart && lsEnd && d.date >= lsStart && d.date <= lsEnd && cnt > 0;
       if (inLongest) {
-        const delay = (0.5 + streakIdx * 0.06).toFixed(2);
+        const delay = (0.5 + streakIdx * 0.12).toFixed(2);
         streakIdx += 1;
         graphSvg += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" fill="${theme.sq[1]}"/>`;
         graphSvg += `<rect class="streak-lit" style="animation-delay:${delay}s" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" fill="${theme.sq[4]}"/>`;
@@ -601,12 +601,12 @@ async function renderStreak(theme) {
   const textUsed = `STREAK Sample data Total Contributions Current Longest ${total} ${cur} ${lon} days ${curDates} ${lonDates}`;
   const fontCss = await fontFaceCss(textUsed);
   const extraCss = `
-    .streak-lit { transform-box: fill-box; transform-origin: center; animation: streakLit 10s infinite both; }
+    .streak-lit { transform-box: fill-box; transform-origin: center; animation: streakLit 14s infinite both; }
     @keyframes streakLit {
       0%, 4% { opacity: 0; transform: scale(0.3); }
-      10% { opacity: 1; transform: scale(1.25); }
-      14%, 86% { opacity: 1; transform: scale(1); }
-      93%, 100% { opacity: 0; transform: scale(0.3); }
+      11% { opacity: 1; transform: scale(1.28); }
+      16%, 84% { opacity: 1; transform: scale(1); }
+      92%, 100% { opacity: 0; transform: scale(0.3); }
     }
   `;
 
@@ -640,11 +640,11 @@ async function renderProjectsHeading(theme) {
   const textUsed = 'FEATURED PROJECTS  ·  4 REPOSITORIES';
   const fontCss = await fontFaceCss(textUsed);
   const extraCss = `
-    .dot-pulse { animation: dotPulse 10s infinite both; }
+    .dot-pulse { animation: dotPulse 14s infinite both; }
     @keyframes dotPulse {
       0%, 3% { opacity: 0.15; transform: scale(0.6); }
-      10%, 86% { opacity: 1; transform: scale(1); }
-      93%, 100% { opacity: 0.15; transform: scale(0.6); }
+      12%, 84% { opacity: 1; transform: scale(1); }
+      92%, 100% { opacity: 0.15; transform: scale(0.6); }
     }
   `;
   let dots = '';
@@ -676,11 +676,11 @@ async function renderProjectCard(theme, proj, idx) {
   });
 
   const extraCss = `
-    .proj-in { animation: projIn 10s infinite both; animation-delay: ${(idx * 0.22).toFixed(2)}s; }
+    .proj-in { animation: projIn 14s infinite both; animation-delay: ${(idx * 0.35).toFixed(2)}s; }
     @keyframes projIn {
       0%, 3% { opacity: 0; transform: translateY(14px); }
-      12%, 86% { opacity: 1; transform: translateY(0); }
-      93%, 100% { opacity: 0; transform: translateY(10px); }
+      14%, 84% { opacity: 1; transform: translateY(0); }
+      92%, 100% { opacity: 0; transform: translateY(10px); }
     }
   `;
   const body = `
@@ -703,11 +703,11 @@ async function renderLinkCard(theme, link, idx) {
   const textUsed = `${link.label} ${link.handle}`;
   const fontCss = await fontFaceCss(textUsed);
   const extraCss = `
-    .link-in { animation: linkIn 10s infinite both; animation-delay: ${(idx * 0.18).toFixed(2)}s; }
+    .link-in { animation: linkIn 14s infinite both; animation-delay: ${(idx * 0.25).toFixed(2)}s; }
     @keyframes linkIn {
       0%, 3% { opacity: 0; transform: scale(0.88); }
-      11%, 86% { opacity: 1; transform: scale(1); }
-      93%, 100% { opacity: 0; transform: scale(0.88); }
+      13%, 84% { opacity: 1; transform: scale(1); }
+      92%, 100% { opacity: 0; transform: scale(0.88); }
     }
   `;
   const body = `
@@ -729,7 +729,7 @@ async function renderFooter(theme) {
   let barSvg = '';
   for (let i = 0; i < squares; i++) {
     const x = sx + i * (cell + gap);
-    const delay = (0.2 + i * 0.035).toFixed(2);
+    const delay = (0.3 + i * 0.07).toFixed(2);
     const shade = theme.sq[Math.min(4, 1 + Math.floor((i / squares) * 4))];
     barSvg += `<rect x="${x}" y="${sy}" width="${cell}" height="${cell}" rx="3" fill="${theme.sq[0]}"/>`;
     barSvg += `<rect class="bar-sq" style="animation-delay:${delay}s" x="${x}" y="${sy}" width="${cell}" height="${cell}" rx="3" fill="${shade}"/>`;
@@ -738,18 +738,18 @@ async function renderFooter(theme) {
   const textUsed = '$ git push origin main  Everything up-to-date';
   const fontCss = await fontFaceCss(textUsed);
   const extraCss = `
-    .bar-sq { transform-box: fill-box; transform-origin: center; animation: barFill 10s infinite both; }
+    .bar-sq { transform-box: fill-box; transform-origin: center; animation: barFill 14s infinite both; }
     @keyframes barFill {
       0%, 2% { opacity: 0; transform: scale(0.3); }
-      8% { opacity: 1; transform: scale(1.15); }
-      11%, 86% { opacity: 1; transform: scale(1); }
-      93%, 100% { opacity: 0; transform: scale(0.3); }
+      10% { opacity: 1; transform: scale(1.18); }
+      14%, 84% { opacity: 1; transform: scale(1); }
+      92%, 100% { opacity: 0; transform: scale(0.3); }
     }
-    .done-txt { animation: doneTxt 10s infinite both; animation-delay: 2.0s; }
+    .done-txt { animation: doneTxt 14s infinite both; animation-delay: 3.4s; }
     @keyframes doneTxt {
-      0%, 4% { opacity: 0; transform: translateY(6px); }
-      12%, 86% { opacity: 1; transform: translateY(0); }
-      93%, 100% { opacity: 0; transform: translateY(4px); }
+      0%, 4% { opacity: 0; transform: translateY(8px); }
+      14%, 84% { opacity: 1; transform: translateY(0); }
+      92%, 100% { opacity: 0; transform: translateY(4px); }
     }
   `;
   const body = `
