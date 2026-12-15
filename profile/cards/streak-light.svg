@@ -21,9 +21,6 @@
     .sub { fill: #7A5E5A; font-weight: 400; font-size: 12px; }
     .badge-bg { fill: #F4E8DF; stroke: #EAD3CC; stroke-width: 1; }
     .badge-txt { fill: #7A5E5A; font-weight: 700; font-size: 10px; }
-    @media (prefers-reduced-motion: reduce) {
-      * { animation: none !important; opacity: 1 !important; transform: none !important; stroke-dashoffset: 0 !important; }
-    }
     
     .streak-lit { transform-box: fill-box; transform-origin: center; animation: streakLit 10s infinite both; }
     @keyframes streakLit {

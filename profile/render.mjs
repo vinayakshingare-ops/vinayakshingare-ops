@@ -199,9 +199,6 @@ function baseSvg({ width, height, theme, fontCss, extraCss = '', body, textConte
     .sub { fill: ${theme.sub}; font-weight: 400; font-size: 12px; }
     .badge-bg { fill: ${theme.tileBg}; stroke: ${theme.border}; stroke-width: 1; }
     .badge-txt { fill: ${theme.sub}; font-weight: 700; font-size: 10px; }
-    @media (prefers-reduced-motion: reduce) {
-      * { animation: none !important; opacity: 1 !important; transform: none !important; stroke-dashoffset: 0 !important; }
-    }
     ${extraCss}
   </style>
   <rect class="card-bg" x="1" y="1" width="${width - 2}" height="${height - 2}" rx="14"/>
