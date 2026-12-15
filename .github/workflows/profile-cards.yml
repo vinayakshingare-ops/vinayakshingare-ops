@@ -40,8 +40,8 @@ jobs:
       - name: Commit and push if changed
         run: |
           if [ -n "$(git status --porcelain)" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git config user.name "Vinayak Shingare"
+            git config user.email "266837775+vinayakshingare-ops@users.noreply.github.com"
             git add profile/cards README.md
             git commit -m "chore: update profile cards"
             git push
