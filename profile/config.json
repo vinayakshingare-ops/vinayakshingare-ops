@@ -1,0 +1,99 @@
+{
+  "username": "vinayakshingare-ops",
+  "shortName": "VINAYAK",
+  "role": "AI & Full Stack Developer · 3rd Year BCA @ MIT ACSC",
+  "location": "Pune, India",
+  "avatar": "profile/avatar.jpg",
+  "about": [
+    {
+      "message": "Building Vitalis Health & SmartLCA Mine",
+      "date": "Today"
+    },
+    {
+      "message": "Exploring PyTorch Grad-CAM & Gemini AI workflows",
+      "date": "This week"
+    },
+    {
+      "message": "Shipped Retinobolic DR screening & ContractAI",
+      "date": "Last month"
+    },
+    {
+      "message": "Started building in Python, JS & MERN stack",
+      "date": "2024"
+    }
+  ],
+  "stack": [
+    "Python",
+    "JavaScript",
+    "TypeScript",
+    "React",
+    "Next.js",
+    "Node.js",
+    "Express",
+    "FastAPI",
+    "PyTorch",
+    "Flutter",
+    "Dart",
+    "MongoDB",
+    "PostgreSQL",
+    "Prisma",
+    "Tailwind CSS",
+    "Git"
+  ],
+  "projects": [
+    {
+      "name": "retinobolic",
+      "url": "https://github.com/vinayakshingare-ops/retinobolic",
+      "description": "4-class Diabetic Retinopathy screening with PyTorch & Grad-CAM.",
+      "language": "Python",
+      "tags": ["PyTorch", "Grad-CAM", "Medical AI"]
+    },
+    {
+      "name": "agentic_nayak",
+      "url": "https://github.com/vinayakshingare-ops/agentic_nayak",
+      "description": "Vitalis Health: AI personalized health, diet & habit companion.",
+      "language": "TypeScript",
+      "tags": ["Next.js", "Prisma", "HealthTech"]
+    },
+    {
+      "name": "smart-lca",
+      "url": "https://github.com/vinayakshingare-ops/smart-lca",
+      "description": "Environmental intelligence with NDVI & AI waste scanner.",
+      "language": "Dart",
+      "tags": ["Flutter", "Gemini AI", "EcoTech"]
+    },
+    {
+      "name": "Contrct_Analyser",
+      "url": "https://github.com/vinayakshingare-ops/Contrct_Analyser",
+      "description": "ContractAI: student contract risk & lock-in clause analyzer.",
+      "language": "JavaScript",
+      "tags": ["FastAPI", "React", "MongoDB"]
+    }
+  ],
+  "links": [
+    {
+      "label": "Instagram",
+      "handle": "@vinayakshingare",
+      "url": "https://www.instagram.com/",
+      "icon": "instagram"
+    },
+    {
+      "label": "GitHub",
+      "handle": "@vinayakshingare-ops",
+      "url": "https://github.com/vinayakshingare-ops",
+      "icon": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "handle": "vinayak-shingare",
+      "url": "https://www.linkedin.com/in/vinayak-shingare-25b922339",
+      "icon": "linkedin"
+    },
+    {
+      "label": "Email",
+      "handle": "vinayakshingare@gmail.com",
+      "url": "mailto:vinayakshingare@gmail.com",
+      "icon": "gmail"
+    }
+  ]
+}
