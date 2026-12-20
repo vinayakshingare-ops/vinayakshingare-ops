@@ -1,6 +1,6 @@
 # Daily Tech & AI Digest + TIL
 
-> Last updated: **2026-12-19** (automated via GitHub Actions)
+> Last updated: **2026-12-20** (automated via GitHub Actions)
 
 ## Today's AI & Dev Picks
 - [Show HN: Typerion, an open-source polyglot notebook that runs in the browser](https://typerion.dev)
@@ -10,16 +10,17 @@
 - [Show HN: Bulkgrid – Search websites and GitHub repositories from your AI agent](https://bulkgrid.com)
 
 ## Rising AI Repos
-- [**xuliang2024/lowb**](https://github.com/xuliang2024/lowb) (★ 635) — AI 订阅卡网比价、自助小店行情与 API 中转站监控雷达（lowb.cc）：聚合 1,400+ 卡网/发卡站 39,500+ 商品报价，对比 ChatGPT Plus/Pro、Claude、Gemi
-- [**ftooling/fcode**](https://github.com/ftooling/fcode) (★ 178) — Native Rust coding-agent harness — CLI, Ratatui TUI, Tauri v2 Desktop, MCP, ACP, and built-in /swarm
-- [**gmidave/ai-motion-studio**](https://github.com/gmidave/ai-motion-studio) (★ 146) — All-in-one AI motion graphics & 3D studio toolkit — 38 open-source video, 3D, CAD, voice & audio too
-- [**kyegomez/Open-Neon**](https://github.com/kyegomez/Open-Neon) (★ 118) — A single-file PyTorch implementation of an open, research-oriented Gemini 4 Neon-inspired architectu
-- [**jaredfreellm/ai-key-checker**](https://github.com/jaredfreellm/ai-key-checker) (★ 104) — Checks whether AI provider API keys are still valid. Windows, portable.
+- [**xuliang2024/lowb**](https://github.com/xuliang2024/lowb) (★ 798) — AI 订阅卡网比价、自助小店行情与 API 中转站监控雷达（lowb.cc）：聚合 1,400+ 卡网/发卡站 39,500+ 商品报价，对比 ChatGPT Plus/Pro、Claude、Gemi
+- [**gmidave/ai-motion-studio**](https://github.com/gmidave/ai-motion-studio) (★ 202) — All-in-one AI motion graphics & 3D studio toolkit — 38 open-source video, 3D, CAD, voice & audio too
+- [**bharinosha/best-ai-stocks**](https://github.com/bharinosha/best-ai-stocks) (★ 199) — Best AI stocks — open-source ranker that scores US AI stocks on growth, profitability, momentum and 
+- [**ftooling/fcode**](https://github.com/ftooling/fcode) (★ 184) — Native Rust coding-agent harness — CLI, Ratatui TUI, Tauri v2 Desktop, MCP, ACP, and built-in /swarm
+- [**kyegomez/Open-Neon**](https://github.com/kyegomez/Open-Neon) (★ 129) — A single-file PyTorch implementation of an open, research-oriented Gemini 4 Neon-inspired architectu
 
 ## Recent TIL Notes
 - [Grad-CAM Clinical Explainability in Multi-Backbone Ensembles](../til/pytorch-gradcam-notes.md)
 
 ## Daily Archive
+- [2026-12-20](archive/2026-12-20.md)
 - [2026-12-19](archive/2026-12-19.md)
 - [2026-12-18](archive/2026-12-18.md)
 - [2026-12-17](archive/2026-12-17.md)
