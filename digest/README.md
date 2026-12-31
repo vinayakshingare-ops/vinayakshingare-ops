@@ -1,6 +1,6 @@
 # Daily Tech & AI Digest + TIL
 
-> Last updated: **2026-12-30** (automated via GitHub Actions)
+> Last updated: **2026-12-31** (automated via GitHub Actions)
 
 ## Today's AI & Dev Picks
 - [Show HN: Typerion, an open-source polyglot notebook that runs in the browser](https://typerion.dev)
@@ -10,16 +10,17 @@
 - [Show HN: Bulkgrid – Search websites and GitHub repositories from your AI agent](https://bulkgrid.com)
 
 ## Rising AI Repos
-- [**EynaExp/reva**](https://github.com/EynaExp/reva) (★ 236) — REVA — Reverse Anything. Self-hosted reverse engineering workbench with an AI analyst, a per-file sa
 - [**joranemla/system-prompts-ai-tools**](https://github.com/joranemla/system-prompts-ai-tools) (★ 204) — What is this archive?
-- [**zhengxinlan1995-code/Atelier-Canvas**](https://github.com/zhengxinlan1995-code/Atelier-Canvas) (★ 134) — Atelier Canvas — AI-powered infinite canvas creative desktop studio (Tauri + React + MCP) · 守护设计师的肝和
+- [**Callout-Studio/meet-callout-studio-video**](https://github.com/Callout-Studio/meet-callout-studio-video) (★ 190) — Remotion code, assets, and a step-by-step guide to how I made the "Meet Callout Studio" launch video
+- [**zhengxinlan1995-code/Atelier-Canvas**](https://github.com/zhengxinlan1995-code/Atelier-Canvas) (★ 162) — Atelier Canvas — AI-powered infinite canvas creative desktop studio (Tauri + React + MCP) · 守护设计师的肝和
 - [**moysesinsan23/clickup-full-bajaren**](https://github.com/moysesinsan23/clickup-full-bajaren) (★ 133) — Connect AI assistants to ClickUp and call API operations through a local MCP server.
-- [**Clara-Vale-Studio/roblox-animation**](https://github.com/Clara-Vale-Studio/roblox-animation) (★ 51) — Recreated the viral Roblox animations entirely with code.
+- [**inclusionAI/GroovaMusic**](https://github.com/inclusionAI/GroovaMusic) (★ 103) — GroovaMusic: An End-to-End Music Generation Agent Built Around a Stable Autoregressive Text-to-Music
 
 ## Recent TIL Notes
 - [Grad-CAM Clinical Explainability in Multi-Backbone Ensembles](../til/pytorch-gradcam-notes.md)
 
 ## Daily Archive
+- [2026-12-31](archive/2026-12-31.md)
 - [2026-12-30](archive/2026-12-30.md)
 - [2026-12-29](archive/2026-12-29.md)
 - [2026-12-28](archive/2026-12-28.md)
@@ -29,4 +30,3 @@
 - [2026-12-24](archive/2026-12-24.md)
 - [2026-12-23](archive/2026-12-23.md)
 - [2026-12-22](archive/2026-12-22.md)
-- [2026-12-21](archive/2026-12-21.md)
